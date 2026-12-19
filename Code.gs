@@ -7,7 +7,12 @@
  */
 function setup(){
   const ss=SpreadsheetApp.getActive();
-  if(!ss.getSheetByName('학생명단')) ss.insertSheet('학생명단').appendRow(['이름','PIN','반']);
+  if(!ss.getSheetByName('학생명단')){
+    const first=ss.getSheets()[0];
+    if(first.getLastRow()<=1){ first.setName('학생명단'); first.getRange(1,1,1,3).setValues([['이름','PIN','반']]); }
+    else ss.insertSheet('학생명단').appendRow(['이름','PIN','반']);
+  }
+  ss.getSheetByName('학생명단').getRange('B:B').setNumberFormat('@');
   if(!ss.getSheetByName('듣기결과')) ss.insertSheet('듣기결과').appendRow(['제출시각','이름','반','회차','정답 수','점수(100점)','틀린 번호','학생 답안(1~17번)']);
 }
 function doPost(e){

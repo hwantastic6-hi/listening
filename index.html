@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이니쌤 듣기</title>
+<meta name="theme-color" content="#1e4fa3">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--blue:#1e4fa3;--blue2:#2f6fd6;--sky:#eaf2ff;--ink:#1d2433;--sub:#667085;--line:#e3e8f0;--ok:#1a8f5a;--no:#d64545;--bg:#f6f8fc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 90px}
+header{position:sticky;top:0;z-index:10;background:var(--blue);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px}
+header .row{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .by{font-size:12px;color:#cfe0ff;font-weight:700}
+header .back{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:8px;padding:6px 10px}
+footer{text-align:center;color:var(--blue2);font-weight:700;font-size:13px;padding:18px 0 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.menu{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.menu button{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.menu .ic{width:44px;height:44px;border-radius:12px;background:var(--sky);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.menu b{display:block;font-size:16px}.menu small{color:var(--sub)}
+h2{font-size:17px;margin:18px 2px 6px}
+.muted{color:var(--sub);font-size:13px}
+.list button{width:100%;display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin:7px 0;text-align:left}
+.list button .tag{font-size:12px;color:var(--blue);background:var(--sky);border-radius:20px;padding:3px 9px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.grid button{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700}
+.grid button.ok{background:#e7f6ee;border-color:#9fd8b9;color:var(--ok)}
+.grid button.no{background:#fdeaea;border-color:#f0a8a8;color:var(--no)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 13px}
+.chips button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.qimg{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+.player{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(env(safe-area-inset-bottom) + 10px);z-index:9}
+.player .in{max-width:720px;margin:0 auto}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 8px;cursor:pointer}
+.bar i{display:block;height:100%;width:0;background:var(--blue2)}
+.ctrl{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
+.ctrl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;min-width:48px}
+.ctrl .play{background:var(--blue);color:#fff;border-color:var(--blue);min-width:70px}
+.ctrl .sp.on{background:var(--sky);color:var(--blue);border-color:#b8cff5;font-weight:700}
+.time{font-size:12px;color:var(--sub);display:flex;justify-content:space-between}
+.ans{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.ans button{font-size:22px;padding:10px 0;border-radius:12px;border:1px solid var(--line);background:#fff}
+.ans button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ans button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ans button.wrong{background:var(--no);color:#fff;border-color:var(--no)}
+.feedback{font-weight:700;margin:6px 2px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;background:var(--blue);color:#fff;margin:10px 0}
+.btn.sub{background:#fff;color:var(--blue);border:1px solid #b8cff5}
+.script{white-space:pre-wrap;line-height:1.65;font-size:15px}
+.script .ln{margin:0 0 6px}
+.script input{font:inherit;width:var(--w);border:0;border-bottom:2px solid var(--blue2);background:var(--sky);text-align:center;padding:0 2px;border-radius:4px}
+.script input.ok{border-color:var(--ok);background:#e7f6ee}.script input.no{border-color:var(--no);background:#fdeaea}
+.count{font-size:42px;font-weight:800;color:var(--blue);text-align:center}
+.score{text-align:center;padding:10px 0}
+.score .big{font-size:52px;font-weight:800;color:var(--blue)}
+input.txt{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font-size:16px;margin:6px 0}
+.pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:20px;background:var(--sky);color:var(--blue);margin-right:6px}
+.hide{display:none!important}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px}
+.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+</style>
+</head>
+<body>
+<header><div class="row"><button class="back hide" id="backBtn" onclick="goBack()">←</button><h1 id="title">이니쌤 듣기</h1><span class="by">♥BY 이니쌤♥</span></div></header>
+<div class="wrap" id="view"></div>
+<div class="player hide" id="player"><div class="in">
+  <div class="time"><span id="tCur">0:00</span><span id="pLabel"></span><span id="tDur">0:00</span></div>
+  <div class="bar" id="bar"><i id="barFill"></i></div>
+  <div class="ctrl" id="ctrl">
+    <button onclick="seek(-5)">-5초</button>
+    <button class="play" id="playBtn" onclick="togglePlay()">▶ 재생</button>
+    <button onclick="seek(5)">+5초</button>
+    <button class="sp" data-r="0.8" onclick="setRate(0.8)">0.8</button>
+    <button class="sp on" data-r="1" onclick="setRate(1)">1.0</button>
+    <button class="sp" data-r="1.2" onclick="setRate(1.2)">1.2</button>
+    <button id="loopBtn" onclick="toggleLoop()">반복</button>
+  </div>
+</div></div>
+<audio id="au" preload="auto"></audio>
+<script src="data.js"></script>
+<script>
+/* ===== 설정: 구글 시트(Apps Script) 웹앱 주소를 넣으면 로그인 확인과 결과 기록이 켜집니다 ===== */
+const SCRIPT_URL = "";
+/* ================================================================================== */
+const $=s=>document.querySelector(s), V=$('#view'), au=$('#au');
+const ANS_TIME=12; // 실전 모드: 문항 사이 답 고르는 시간(초)
+const C='①②③④⑤';
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('inilisten_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('inilisten_'+k,JSON.stringify(v))}catch(e){}}};
+let user=LS.get('user',null), stack=[], timer=null, rate=1;
+const E=id=>EXAMS.find(e=>e.id===id);
+const Q=(id,n)=>E(id).questions[n-1];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setTitle(t,back){$('#title').textContent=t;$('#backBtn').classList.toggle('hide',!back)}
+function nav(fn,...a){stack.push([fn,a]);clearTimers();fn(...a);window.scrollTo(0,0)}
+function goBack(){clearTimers();stopAudio();stack.pop();const t=stack[stack.length-1]||[home,[]];t[0](...t[1]);window.scrollTo(0,0)}
+function clearTimers(){if(timer){clearInterval(timer);timer=null}au.onended=null}
+function foot(){return '<footer>♥BY 이니쌤♥</footer>'}
+
+/* ---------- 오디오 ---------- */
+let loop=false;
+function load(src,label){au.src=src;au.playbackRate=rate;au.loop=loop;$('#player').classList.remove('hide');$('#pLabel').textContent=label||'';updUI()}
+function stopAudio(){au.pause();$('#player').classList.add('hide')}
+function togglePlay(){au.paused?au.play():au.pause()}
+function seek(d){au.currentTime=Math.max(0,Math.min(au.duration||0,au.currentTime+d))}
+function setRate(r){rate=r;au.playbackRate=r;document.querySelectorAll('.sp').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))}
+function toggleLoop(){loop=!loop;au.loop=loop;$('#loopBtn').classList.toggle('on',loop);$('#loopBtn').style.background=loop?'var(--sky)':''}
+const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+function updUI(){$('#playBtn').textContent=au.paused?'▶ 재생':'❚❚ 멈춤';$('#tCur').textContent=fmt(au.currentTime);$('#tDur').textContent=fmt(au.duration);$('#barFill').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'}
+['timeupdate','play','pause','loadedmetadata'].forEach(ev=>au.addEventListener(ev,updUI));
+$('#bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
+
+/* ---------- 서버 ---------- */
+async function api(params){
+  if(!SCRIPT_URL) return {ok:true,offline:true};
+  try{const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(params)});return await r.json()}
+  catch(e){return {ok:false,error:'network'}}
+}
+function sendResult(r){const q=LS.get('queue',[]);q.push(r);LS.set('queue',q);flush()}
+async function flush(){if(!SCRIPT_URL)return;const q=LS.get('queue',[]);const rest=[];for(const r of q){const res=await api({action:'result',...r});if(!res.ok)rest.push(r)}LS.set('queue',rest)}
+
+/* ---------- 로그인 ---------- */
+function login(){
+  setTitle('이니쌤 듣기',false);stopAudio();
+  V.innerHTML=`<div class="card" style="margin-top:22px"><h2 style="margin-top:0">수능 영어 듣기 12회</h2>
+  <p class="muted">이름과 PIN(전화번호 뒷자리 4자리)을 입력하세요.</p>
+  <input class="txt" id="nm" placeholder="이름" autocomplete="name">
+  <input class="txt" id="pin" placeholder="PIN 4자리" inputmode="numeric" maxlength="4">
+  <div id="msg" class="feedback" style="color:var(--no)"></div>
+  <button class="btn" onclick="doLogin()">시작하기</button></div>`+foot();
+}
+async function doLogin(){
+  const name=$('#nm').value.trim(),pin=$('#pin').value.trim();
+  if(!name||!/^\d{4}$/.test(pin)){$('#msg').textContent='이름과 4자리 PIN을 입력해 주세요.';return}
+  $('#msg').textContent=SCRIPT_URL?'확인 중…':'';
+  const r=await api({action:'login',name,pin});
+  if(SCRIPT_URL&&!r.ok){$('#msg').textContent=r.error==='network'?'인터넷 연결을 확인해 주세요.':'이름 또는 PIN이 맞지 않아요.';return}
+  user={name,pin,cls:r.cls||''};LS.set('user',user);stack=[];home();flush();
+}
+
+/* ---------- 홈 ---------- */
+function home(){
+  if(!user)return login();
+  stack=[[home,[]]];clearTimers();stopAudio();setTitle('이니쌤 듣기',false);
+  const wrong=LS.get('wrong',[]);
+  V.innerHTML=`<div class="card" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+   <div><b>${esc(user.name)}</b> 학생<div class="muted">고3 모의고사 · 수능 듣기 12회분</div></div>
+   <button class="btn sub" style="width:auto;margin:0;padding:8px 12px;font-size:13px" onclick="if(confirm('로그아웃할까요?')){user=null;LS.set('user',null);login()}">로그아웃</button></div>
+  <div class="menu">
+   <button onclick="nav(examList,'real')"><span class="ic">⏱</span><span><b>실전 모의고사</b><small>1~17번을 실제 시험처럼 이어서 풀기</small></span></button>
+   <button onclick="nav(examList,'practice')"><span class="ic">🎧</span><span><b>회차별 연습</b><small>문항을 골라 듣고, 대본·받아쓰기까지</small></span></button>
+   <button onclick="nav(typeList)"><span class="ic">🧩</span><span><b>유형별 연습</b><small>목적·도표·응답 등 같은 유형만 모아 풀기</small></span></button>
+   <button onclick="nav(wrongNote)"><span class="ic">📒</span><span><b>오답 노트</b><small>틀린 문제 ${wrong.length}개 다시 듣기</small></span></button>
+   <button onclick="nav(history)"><span class="ic">📈</span><span><b>나의 기록</b><small>실전 모의고사 점수 기록</small></span></button>
+  </div>`+foot();
+}
+
+/* ---------- 회차 목록 ---------- */
+function examList(mode){
+  setTitle(mode==='real'?'실전 모의고사':'회차별 연습',true);stopAudio();
+  const best=LS.get('hist',[]);
+  V.innerHTML=`<h2>회차 선택</h2><p class="muted">최신 회차부터 정렬되어 있어요.</p><div class="list">`+
+   EXAMS.map(e=>{const h=best.filter(x=>x.exam===e.id);const last=h.length?h[h.length-1]:null;
+    return `<button onclick="nav(${mode==='real'?'realIntro':'examGrid'},'${e.id}')"><span>${esc(e.name)}</span><span class="tag">${last?last.score+'점':'17문항'}</span></button>`}).join('')+'</div>'+foot();
+}
+function examGrid(id){
+  const e=E(id);setTitle(e.name,true);stopAudio();
+  const done=LS.get('done',{});
+  V.innerHTML=`<h2>문항 선택</h2><p class="muted">초록색은 맞힌 문제, 빨간색은 틀린 문제예요.</p><div class="grid">`+
+   e.questions.map(q=>{const k=id+'-'+q.n;const s=done[k];return `<button class="${s===true?'ok':s===false?'no':''}" onclick="nav(practice,[['${id}',${q.n}]],0)">${q.n}</button>`}).join('')+
+   `</div>`+foot();
+}
+
+/* ---------- 유형별 ---------- */
+function typeList(){
+  setTitle('유형별 연습',true);stopAudio();
+  const types=[...new Set(EXAMS[0].questions.map(q=>q.type))];
+  V.innerHTML=`<h2>유형 선택</h2><p class="muted">12회분에서 같은 유형 문제를 모아 풀어요.</p><div class="list">`+
+   types.map(t=>{const items=[];EXAMS.forEach(e=>e.questions.forEach(q=>{if(q.type===t)items.push([e.id,q.n])}));
+     return `<button onclick='nav(practice,${JSON.stringify(items)},0,${JSON.stringify(t)})'><span>${esc(t)}</span><span class="tag">${items.length}문항</span></button>`}).join('')+'</div>'+foot();
+}
+
+/* ---------- 연습 화면 ---------- */
+function practice(items,i,label){
+  const [id,n]=items[i];const e=E(id),q=Q(id,n);
+  setTitle(label?`${label} ${i+1}/${items.length}`:`${e.name} ${n}번`,true);
+  const pair=(n>=16)?`<img class="qimg" src="${E(id).questions[n===16?16:15].img}" style="margin-top:8px">`:'';
+  V.innerHTML=`<div style="margin-top:12px"><span class="pill">${esc(e.name)}</span><span class="pill">${n}번 · ${esc(q.type)}</span></div>
+  <div class="card" style="padding:10px"><img class="qimg" src="${q.img}" alt="${n}번 문제">${n>=16?'<p class="muted" style="margin:8px 2px 0">16·17번은 한 음원(두 번 재생)으로 같이 풀어요.</p>'+pair:''}</div>
+  <div class="ans">${[1,2,3,4,5].map(k=>`<button onclick="pick(this,${k})">${C[k-1]}</button>`).join('')}</div>
+  <div id="fb" class="feedback"></div>
+  <div id="after" class="hide">
+    <div class="tabs"><button class="on" id="t1" onclick="showScript(false)">${q.lang==='en'?'대본':'해석'}</button>${q.lang==='en'?'<button id="t2" onclick="showScript(true)">받아쓰기</button>':''}</div>
+    <div class="card"><div class="script" id="scr"></div></div>
+  </div>
+  <div style="display:flex;gap:8px">${i>0?`<button class="btn sub" onclick="practice(${JSON.stringify(items).replace(/"/g,'&quot;')},${i-1},${label?JSON.stringify(label).replace(/"/g,'&quot;'):'undefined'})">이전</button>`:''}
+  ${i<items.length-1?`<button class="btn" onclick="practice(${JSON.stringify(items).replace(/"/g,'&quot;')},${i+1},${label?JSON.stringify(label).replace(/"/g,'&quot;'):'undefined'})">다음 문제</button>`:''}</div>`+foot();
+  window._cur={id,n,q,answered:false};
+  load(q.audio,`${n}번`);window.scrollTo(0,0);
+}
+function pick(btn,k){
+  const c=window._cur;if(c.answered)return;c.answered=true;
+  const ok=k===c.q.answer;
+  btn.parentElement.querySelectorAll('button').forEach((b,j)=>{if(j+1===c.q.answer)b.classList.add('right');else if(j+1===k)b.classList.add('wrong')});
+  $('#fb').innerHTML=ok?'<span style="color:var(--ok)">정답이에요!</span>':`<span style="color:var(--no)">아쉬워요. 정답은 ${C[c.q.answer-1]}번이에요.</span>`;
+  const done=LS.get('done',{});done[c.id+'-'+c.n]=ok;LS.set('done',done);
+  let w=LS.get('wrong',[]);const key=c.id+'-'+c.n;
+  if(!ok&&!w.includes(key))w.push(key);
+  if(ok&&w.includes(key)){const cnt=LS.get('wrongOk',{});cnt[key]=(cnt[key]||0)+1;LS.set('wrongOk',cnt);if(cnt[key]>=2)w=w.filter(x=>x!==key)}
+  LS.set('wrong',w);
+  $('#after').classList.remove('hide');showScript(false);
+}
+function showScript(dict){
+  const c=window._cur;$('#t1')&&$('#t1').classList.toggle('on',!dict);$('#t2')&&$('#t2').classList.toggle('on',dict);
+  const lines=(c.q.script||'(대본이 없는 문항이에요)').split('\n');
+  if(!dict){$('#scr').innerHTML=lines.map(l=>`<p class="ln">${esc(l)}</p>`).join('');return}
+  let idx=0;const STOP=new Set('about after again also because before being could doesn don every from have here into just know like make more much need other really should since some than that their them then there these they thing think this those through very want well were what when where which while will with would your yours you\'re i\'m it\'s that\'s'.split(' '));
+  $('#scr').innerHTML=lines.map(l=>{
+    const m=l.match(/^([MW]|Man|Woman):\s*/);const head=m?m[0]:'';const body=l.slice(head.length);
+    return '<p class="ln">'+esc(head)+body.split(/(\s+)/).map(tok=>{
+      const w=tok.match(/^([“"'(]*)([A-Za-z][A-Za-z'’-]*[A-Za-z])([.,!?;:”"')]*)$/);
+      if(w&&w[2].length>=5&&!STOP.has(w[2].toLowerCase())&&(idx++%4===1))return esc(w[1])+`<input data-a="${esc(w[2])}" style="--w:${Math.max(4,w[2].length)+1}ch" autocapitalize="off" autocomplete="off" spellcheck="false">`+esc(w[3]);
+      return esc(tok)}).join('')+'</p>'}).join('')+
+    `<button class="btn" onclick="checkDict()">채점하기</button><div id="dres" class="feedback"></div>`;
+}
+function checkDict(){
+  let ok=0,all=0;document.querySelectorAll('#scr input').forEach(inp=>{all++;const a=inp.dataset.a.toLowerCase().replace(/’/g,"'"),v=inp.value.trim().toLowerCase().replace(/’/g,"'");
+    if(a===v){ok++;inp.className='ok'}else{inp.className='no';inp.title=inp.dataset.a;if(!inp.dataset.shown){inp.dataset.shown=1;inp.insertAdjacentHTML('afterend',`<small style="color:var(--no)"> (${esc(inp.dataset.a)})</small>`)}}});
+  $('#dres').textContent=`${all}개 중 ${ok}개 맞혔어요.`;
+}
+
+/* ---------- 오답 노트 ---------- */
+function wrongNote(){
+  setTitle('오답 노트',true);stopAudio();
+  const w=LS.get('wrong',[]);
+  if(!w.length){V.innerHTML='<div class="card" style="margin-top:16px">아직 틀린 문제가 없어요. 연습이나 실전에서 틀린 문제가 여기에 모여요.</div>'+foot();return}
+  const items=w.map(k=>{const p=k.lastIndexOf('-');return [k.slice(0,p),+k.slice(p+1)]});
+  V.innerHTML=`<h2>틀린 문제 ${w.length}개</h2><p class="muted">오답 노트에서 두 번 맞히면 목록에서 빠져요.</p>
+  <button class="btn" onclick='nav(practice,${JSON.stringify(items)},0,"오답")'>처음부터 다시 풀기</button><div class="list">`+
+  items.map(([id,n],i)=>`<button onclick='nav(practice,${JSON.stringify(items)},${i},"오답")'><span>${esc(E(id).name)} ${n}번</span><span class="tag">${esc(Q(id,n).type)}</span></button>`).join('')+'</div>'+foot();
+}
+
+/* ---------- 실전 모의고사 ---------- */
+let R=null;
+function realIntro(id){
+  const e=E(id);setTitle(e.name,true);stopAudio();
+  V.innerHTML=`<div class="card" style="margin-top:16px"><h2 style="margin-top:0">${esc(e.name)} 실전</h2>
+  <p>1번부터 17번까지 실제 시험처럼 이어서 들려줘요.</p>
+  <ul class="muted" style="padding-left:18px;line-height:1.7"><li>1~15번은 한 번씩, 16~17번은 두 번 들려줘요.</li><li>각 문항이 끝나면 ${ANS_TIME}초 동안 답을 고를 수 있어요.</li><li>중간에 멈추거나 되감을 수 없어요.</li><li>점수는 100점 만점으로 환산해요.</li></ul>
+  <button class="btn" onclick="realStart('${id}')">시작하기</button></div>`+foot();
+}
+function realStart(id){R={id,i:1,sel:{},start:Date.now()};setRate(1);if(loop)toggleLoop();realQ()}
+function realQ(){
+  const e=E(R.id),n=R.i;setTitle(`${e.name} 실전 ${n<=15?n:'16~17'}번`,false);
+  const qs=n<=15?[n]:[16,17];
+  V.innerHTML=qs.map(k=>`<div class="card" style="padding:10px"><img class="qimg" src="${Q(R.id,k).img}"><div class="ans" data-q="${k}">${[1,2,3,4,5].map(c=>`<button class="${R.sel[k]===c?'sel':''}" onclick="realPick(${k},${c},this)">${C[c-1]}</button>`).join('')}</div></div>`).join('')+
+   `<div id="cd" class="muted" style="text-align:center">음원을 듣고 있어요…</div>
+   <button class="btn sub" onclick="if(confirm('실전을 그만둘까요? 기록은 저장되지 않아요.')){clearTimers();stopAudio();R=null;home()}">그만두기</button>`+foot();
+  load(Q(R.id,qs[0]).audio,n<=15?n+'번':'16~17번');
+  $('#ctrl').classList.add('hide');$('#bar').style.pointerEvents='none';
+  au.loop=false;au.onended=()=>countdown();au.play().catch(err=>{if(err.name==='NotAllowedError'&&$('#cd'))$('#cd').innerHTML='<button class="btn" onclick="au.play();this.remove()">▶ 재생 시작</button>'});
+  window.scrollTo(0,0);
+}
+function realPick(k,c,btn){R.sel[k]=c;btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel')}
+function countdown(){
+  if(!R||!$('#cd'))return;
+  let t=ANS_TIME;$('#cd').innerHTML=`<div class="count">${t}</div>답을 고르세요`;
+  timer=setInterval(()=>{if(!$('#cd')){clearTimers();return}t--;if(t<=0){clearInterval(timer);timer=null;nextReal()}else $('#cd').innerHTML=`<div class="count">${t}</div>답을 고르세요`},1000);
+}
+function nextReal(){if(R.i<=14){R.i++;realQ()}else if(R.i===15){R.i=16;realQ()}else realEnd()}
+function realEnd(){
+  $('#ctrl').classList.remove('hide');$('#bar').style.pointerEvents='';stopAudio();
+  const e=E(R.id);let ok=0;const wrongs=[];const w=LS.get('wrong',[]);const done=LS.get('done',{});
+  e.questions.forEach(q=>{const r=R.sel[q.n]===q.answer;if(r)ok++;else{wrongs.push(q.n);const k=R.id+'-'+q.n;if(!w.includes(k))w.push(k)}done[R.id+'-'+q.n]=r});
+  LS.set('wrong',w);LS.set('done',done);
+  const score=Math.round(ok/17*100);
+  const rec={exam:R.id,examName:e.name,correct:ok,total:17,score,wrong:wrongs.join(','),answers:e.questions.map(q=>R.sel[q.n]||0).join(''),date:new Date().toISOString(),name:user.name,pin:user.pin,cls:user.cls||''};
+  const h=LS.get('hist',[]);h.push(rec);LS.set('hist',h);sendResult(rec);
+  stack=[[home,[]]];setTitle(e.name+' 결과',true);
+  const items=e.questions.map(q=>[R.id,q.n]);
+  V.innerHTML=`<div class="card score" style="margin-top:16px"><div class="muted">${esc(e.name)}</div><div class="big">${score}점</div><div>17문항 중 <b>${ok}</b>개 정답</div></div>
+   <h2>문항별 결과</h2><p class="muted">번호를 누르면 다시 듣고 대본을 볼 수 있어요.</p>
+   <div class="grid">${e.questions.map(q=>`<button class="${R.sel[q.n]===q.answer?'ok':'no'}" onclick='nav(practice,${JSON.stringify(items)},${q.n-1},${JSON.stringify(e.name)})'>${q.n}</button>`).join('')}</div>
+   <div class="card"><b>틀린 유형</b><div class="muted" style="margin-top:6px">${wrongs.length?wrongs.map(n=>`${n}번 ${esc(Q(R.id,n).type)}`).join(' · '):'모두 맞혔어요! 👏'}</div></div>
+   <button class="btn" onclick="home()">처음으로</button>`+foot();
+  R=null;
+}
+
+/* ---------- 기록 ---------- */
+function history(){
+  setTitle('나의 기록',true);stopAudio();
+  const h=LS.get('hist',[]).slice().reverse();
+  V.innerHTML=`<h2>실전 모의고사 기록</h2>`+(h.length?'<div class="list">'+h.map(r=>`<button disabled style="cursor:default"><span>${esc(r.examName)}<br><small class="muted">${new Date(r.date).toLocaleString('ko-KR')}</small></span><span class="tag">${r.score}점 (${r.correct}/17)</span></button>`).join('')+'</div>':'<div class="card">아직 기록이 없어요.</div>')+foot();
+}
+
+window.addEventListener('online',flush);
+user?home():login();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
